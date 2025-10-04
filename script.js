@@ -4,8 +4,16 @@ let columnCount = 16;
 const MAX_SIZE = 960;
 const container = document.querySelector(".container");
 
+function generateRandomRGBHex() {
+    return Math.floor(Math.random() * 256);
+}
+
 function paint(e) {
-    e.target.style.backgroundColor = "blue";
+    const r = generateRandomRGBHex();
+    const g = generateRandomRGBHex();
+    const b = generateRandomRGBHex();
+
+    e.target.style.backgroundColor = `rgb(${r},${g},${b})`;
 }
 
 function createSquareBox() {
