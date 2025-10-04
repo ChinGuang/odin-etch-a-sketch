@@ -9,11 +9,9 @@ function generateRandomRGBHex() {
 }
 
 function paint(e) {
-    const r = generateRandomRGBHex();
-    const g = generateRandomRGBHex();
-    const b = generateRandomRGBHex();
-
+    const [r, g, b] = [generateRandomRGBHex(), generateRandomRGBHex(), generateRandomRGBHex()]
     e.target.style.backgroundColor = `rgb(${r},${g},${b})`;
+    e.target.style.filter = `brightness(${100 - ++e.target.dataset.darkness * 10}%)`
 }
 
 function createSquareBox() {
@@ -23,6 +21,7 @@ function createSquareBox() {
     const maxSizeExcludeBorder = MAX_SIZE - (totalBorderSize)
     square.style.width = `${maxSizeExcludeBorder / columnCount}px`
     square.style.height = `${maxSizeExcludeBorder / rowCount}px`
+    square.dataset.darkness = 0;
     square.addEventListener('mouseover', paint);
     return square;
 }
