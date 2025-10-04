@@ -6,3 +6,7 @@
 .row {
     display: flex;
 }
+
+#change-size {
+    margin: 16px;
+}

@@ -1,18 +1,28 @@
-const ROW_COUNT = 16;
-const COLUMN_COUNT = 16;
+let rowCount = 16;
+let columnCount = 16;
+
+const MAX_SIZE = 960;
+const container = document.querySelector(".container");
+
+function paint(e) {
+    e.target.style.backgroundColor = "blue";
+}
 
 function createSquareBox() {
     const square = document.createElement("div");
     square.style.border = "1px solid black";
-    square.style.width = '50px'
-    square.style.height = '50px'
+    const totalBorderSize = 1 * 2 * rowCount;
+    const maxSizeExcludeBorder = MAX_SIZE - (totalBorderSize)
+    square.style.width = `${maxSizeExcludeBorder / columnCount}px`
+    square.style.height = `${maxSizeExcludeBorder / rowCount}px`
+    square.addEventListener('mouseover', paint);
     return square;
 }
 
 function createRow() {
     const row = document.createElement("div");
     row.classList.add("row");
-    for (let i = 0; i < COLUMN_COUNT; i++) {
+    for (let i = 0; i < columnCount; i++) {
         const square = createSquareBox();
         row.appendChild(square);
     }
@@ -20,11 +30,27 @@ function createRow() {
 }
 
 function createGrid() {
-    const container = document.querySelector(".container");
-    for (let i = 0; i < ROW_COUNT; i++) {
+    for (let i = 0; i < rowCount; i++) {
         const row = createRow();
         container.appendChild(row);
     }
 }
 
+function clearGrid() {
+    container.replaceChildren();
+}
+
 createGrid();
+const changeSizeButton = document.querySelector("#change-size");
+changeSizeButton.addEventListener('click', (e) => {
+    const input = prompt("Please input a new size (Max: 100)");
+    const newSize = +input;
+    if (!Number.isInteger(newSize) || newSize > 100 || newSize <= 0) {
+        alert("Please input size from range 1 to 100");
+        return;
+    }
+    rowCount = newSize;
+    columnCount = newSize;
+    clearGrid();
+    createGrid();
+})
